@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studios Teauahi · Disponibilités en direct</title>
+<meta name="description" content="Studios Rangiroa, Tahiti et Moorea à Papeete : disponibilités en direct, calcul du prix et demande de réservation.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Studios Teauahi">
+<meta property="og:title" content="Studios Teauahi · Disponibilités en direct">
+<meta property="og:description" content="Vérifiez nos disponibilités et calculez votre prix en 1 clic. Studios Rangiroa, Tahiti et Moorea à Papeete.">
+<meta property="og:url" content="https://studios-teauahi.github.io/">
+<meta property="og:image" content="https://studios-teauahi.github.io/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Studios Teauahi : disponibilités en direct et prix en 1 clic">
+<style>
+html,body{margin:0;padding:0;background:#0e6e8c;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#fff}
+.box{max-width:480px;margin:0 auto;padding:40px 22px;text-align:center}
+h1{font-size:30px;margin:0 0 8px}
+p{font-size:17px;line-height:1.45}
+.btn{display:block;margin:12px auto;max-width:320px;padding:15px;border-radius:40px;font-weight:bold;text-decoration:none;font-size:18px;background:#fff;color:#0b3a5c}
+.wa{background:#25d366;color:#fff}.mp{background:#0866ff;color:#fff}
+#repli{display:none}
+.petit{font-size:14px;opacity:.85}
+</style>
+</head><body>
+<div class="box">
+<h1>Studios Teauahi</h1>
+<p id="charge">Chargement des disponibilités…</p>
+<div id="repli">
+<p>Le calendrier n'a pas pu s'afficher. Contactez-nous directement, nous vous répondons vite :</p>
+<a class="btn wa" href="https://wa.me/68987214973">WhatsApp</a>
+<a class="btn mp" href="https://m.me/61568392694533">Messenger</a>
+<a class="btn" href="tel:+68987214973">Appeler · 87 21 49 73</a>
+<a class="btn" href="javascript:location.reload()">Réessayer</a>
+<p class="petit">Astuce : touchez « ⋯ » en haut à droite puis « Ouvrir dans le navigateur ».</p>
+</div>
+</div>
+<script>
+var URL_DONNEES = "https://script.google.com/macros/s/AKfycbz2Zcfd7HhbrMW9YKL7bxXJ3s0SjuLiwtqYSMXjZxVXFN8RcrVooiW9ZXAUdI8PKiThiA/exec?format=json";
+function repli() {
+  document.getElementById("charge").style.display = "none";
+  document.getElementById("repli").style.display = "block";
+}
+var fini = false;
+var minuteur = setTimeout(function () { if (!fini) { fini = true; repli(); } }, 20000);
+fetch(URL_DONNEES)
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (fini || !d || !d.html) throw new Error("vide");
+    fini = true; clearTimeout(minuteur);
+    var html = d.html.replace("<head>", '<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Studios Teauahi · Disponibilités</title>');
+    document.open(); document.write(html); document.close();
+  })
+  .catch(function () { if (!fini) { fini = true; clearTimeout(minuteur); repli(); } });
+</script>
+</body></html>

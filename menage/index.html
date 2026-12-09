@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Planning ménage · TLM</title>
+<style>
+html,body{margin:0;background:#F3F5F7;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1D2733}
+.box{max-width:360px;margin:70px auto;padding:24px;text-align:center}
+h1{color:#1B3A5C;font-size:24px}
+#repli{display:none}
+.btn{display:block;margin:12px auto;padding:13px;border-radius:30px;background:#1B3A5C;color:#fff;text-decoration:none;font-weight:bold}
+</style>
+</head><body>
+<div class="box">
+<h1>Planning ménage</h1>
+<p id="charge">Chargement…</p>
+<div id="repli">
+<p>La page n'a pas pu se charger. Vérifiez la connexion internet puis réessayez.</p>
+<a class="btn" href="javascript:location.reload()">Réessayer</a>
+<a class="btn" style="background:#25D366" href="https://wa.me/68987214973">WhatsApp Jacky</a>
+</div>
+</div>
+<script>
+// Lien de secours : cette page ne contient aucune donnée. Elle charge la page de connexion depuis Google,
+// puis chaque action (avec le code) est envoyée au script Google, qui vérifie le code.
+var EXEC = "https://script.google.com/macros/s/AKfycby6bDkkJ84R9NecBtEFLCcU3iJftm-NpKsUVJRXu68EcZ_yuO2EiSnf-a4h2ABEOban/exec";
+var CAL = ["planning", "ajouterExtra", "supprimerExtra", "ajouterConsigne", "supprimerConsigne", "lienPdf", "ajouterManuel", "supprimerManuel", "ajouterRetrait", "supprimerRetrait", "ajouterCompensation", "supprimerCompensation"];
+var SHIM = "<scr" + "ipt>var EXEC=" + JSON.stringify(EXEC) + ";var google={script:{}};" +
+  "Object.defineProperty(google.script,'run',{get:function(){var ok=null,ko=null,o={" +
+  "withSuccessHandler:function(f){ok=f;return o},withFailureHandler:function(f){ko=f;return o}};" +
+  JSON.stringify(CAL) + ".forEach(function(n){o[n]=function(){var a=[].slice.call(arguments);" +
+  "fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:n,a:a})})" +
+  ".then(function(r){return r.json()}).then(function(x){if(ok)ok(x)})" +
+  ".catch(function(e){if(ko)ko(e)})}});return o}});</scr" + "ipt>";
+function repli() {
+  document.getElementById("charge").style.display = "none";
+  document.getElementById("repli").style.display = "block";
+}
+var fini = false;
+var minuteur = setTimeout(function () { if (!fini) { fini = true; repli(); } }, 20000);
+fetch(EXEC + "?format=page")
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (fini || !d || !d.html) throw new Error("vide");
+    fini = true; clearTimeout(minuteur);
+    var html = d.html.replace("<head>", '<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Planning ménage · TLM</title>' + SHIM);
+    document.open(); document.write(html); document.close();
+  })
+  .catch(function () { if (!fini) { fini = true; clearTimeout(minuteur); repli(); } });
+</script>
+</body></html>
