@@ -24,7 +24,7 @@ h1{color:#1B3A5C;font-size:24px}
 // Lien de secours : cette page ne contient aucune donnée. Elle charge la page de connexion depuis Google,
 // puis chaque action (avec le code) est envoyée au script Google, qui vérifie le code.
 var EXEC = "https://script.google.com/macros/s/AKfycby6bDkkJ84R9NecBtEFLCcU3iJftm-NpKsUVJRXu68EcZ_yuO2EiSnf-a4h2ABEOban/exec";
-var CAL = ["planning", "ajouterExtra", "supprimerExtra", "ajouterConsigne", "supprimerConsigne", "lienPdf", "ajouterManuel", "supprimerManuel", "ajouterRetrait", "supprimerRetrait", "ajouterCompensation", "supprimerCompensation", "validerCommande", "etapeCommande", "deposerFacture", "supprimerCommande", "modifierCommande"];
+var CAL = ["planning", "ajouterExtra", "supprimerExtra", "ajouterConsigne", "supprimerConsigne", "lienPdf", "ajouterManuel", "supprimerManuel", "ajouterRetrait", "supprimerRetrait", "ajouterCompensation", "supprimerCompensation", "validerCommande", "etapeCommande", "deposerFacture", "supprimerCommande", "modifierCommande", "version"];
 var SHIM = "<scr" + "ipt>var EXEC=" + JSON.stringify(EXEC) + ";var google={script:{}};" +
   "Object.defineProperty(google.script,'run',{get:function(){var ok=null,ko=null,o={" +
   "withSuccessHandler:function(f){ok=f;return o},withFailureHandler:function(f){ko=f;return o}};" +
