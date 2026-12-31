@@ -1,57 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fare Manahau · Disponibilités et réservations en direct</title>
-<meta name="description" content="Enoha, Raihau, Raimanu ou les 3 lodges ensemble, en bord de plage à Moorea : disponibilités en direct, calcul du prix et réservation.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Fare Manahau">
+<title>Fare Manahau · Nouvelle adresse</title>
+<link rel="canonical" href="https://fare-manahau.github.io/">
+<meta property="og:url" content="https://fare-manahau.github.io/">
 <meta property="og:title" content="Fare Manahau · Disponibilités et réservations en direct">
-<meta property="og:description" content="Vérifiez nos disponibilités et calculez votre prix en 1 clic. Enoha, Raihau, Raimanu ou les 3 lodges ensemble, en bord de plage à Moorea.">
-<meta property="og:url" content="https://studios-teauahi.github.io/fare-manahau/">
-<meta property="og:image" content="https://studios-teauahi.github.io/fare-manahau/apercu.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fare Manahau : disponibilités, prix et réservation en direct">
-<style>
-html,body{margin:0;padding:0;background:#0B4F55;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#fff}
-.box{max-width:480px;margin:0 auto;padding:40px 22px;text-align:center}
-h1{font-size:30px;margin:0 0 8px}
-p{font-size:17px;line-height:1.45}
-.btn{display:block;margin:12px auto;max-width:320px;padding:15px;border-radius:40px;font-weight:bold;text-decoration:none;font-size:18px;background:#fff;color:#0B4F55}
-.wa{background:#25d366;color:#fff}.mp{background:#0866ff;color:#fff}
-#repli{display:none}
-.petit{font-size:14px;opacity:.85}
-</style>
-</head><body>
-<div class="box">
-<h1>Fare Manahau</h1>
-<p id="charge">Chargement des disponibilités…</p>
-<div id="repli">
-<p>Le calendrier n'a pas pu s'afficher. Contactez-nous directement, nous vous répondons vite :</p>
-<a class="btn wa" href="https://wa.me/68987214973">WhatsApp</a>
-<a class="btn mp" href="https://m.me/100092000785385">Messenger</a>
-<a class="btn" href="tel:+68987214973">Appeler · 87 21 49 73</a>
-<a class="btn" href="javascript:location.reload()">Réessayer</a>
-<p class="petit">Astuce : touchez « ⋯ » en haut à droite puis « Ouvrir dans le navigateur ».</p>
-</div>
-</div>
-<script>
-var URL_DONNEES = "https://script.google.com/macros/s/AKfycbz2Zcfd7HhbrMW9YKL7bxXJ3s0SjuLiwtqYSMXjZxVXFN8RcrVooiW9ZXAUdI8PKiThiA/exec?site=lodges&format=json";
-function repli() {
-  document.getElementById("charge").style.display = "none";
-  document.getElementById("repli").style.display = "block";
-}
-var fini = false;
-var minuteur = setTimeout(function () { if (!fini) { fini = true; repli(); } }, 20000);
-fetch(URL_DONNEES)
-  .then(function (r) { return r.json(); })
-  .then(function (d) {
-    if (fini || !d || !d.html) throw new Error("vide");
-    fini = true; clearTimeout(minuteur);
-    var html = d.html.replace("<head>", '<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fare Manahau · Disponibilités</title>');
-    document.open(); document.write(html); document.close();
-  })
-  .catch(function () { if (!fini) { fini = true; clearTimeout(minuteur); repli(); } });
-</script>
-</body></html>
+<meta property="og:image" content="https://fare-manahau.github.io/apercu.jpg">
+<script>location.replace('https://fare-manahau.github.io/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://fare-manahau.github.io/"></noscript>
+</head><body><p>La page a changé d’adresse : <a href="https://fare-manahau.github.io/">fare-manahau.github.io</a></p></body></html>
